@@ -15,10 +15,9 @@ for dsi = 1:dbNum
 
     Y = gt;    
     k = length(unique(Y));
-    V = length(X);
-    numview = V;
+    V = length(X);    
     n = length(Y);
-    for v = 1:numview
+    for v = 1:V
         X{v} = X{v}';
         X{v}=mapstd (X{v},0 ,1); 
     end
@@ -32,7 +31,7 @@ for dsi = 1:dbNum
         m = m_list(i_m);      
         tic;
         anchors = cell(V, 1);
-        for v = 1:numview
+        for v = 1:V
             anchors{v} = kmeans_centers(X{v}, m, 0);
         end
         str1 = sprintf('construct anchors cost: %.4f sec\n', toc);
